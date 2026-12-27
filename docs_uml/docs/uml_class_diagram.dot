@@ -1,0 +1,65 @@
+digraph UML {
+  graph [rankdir=TB, splines=ortho, nodesep=0.55, ranksep=0.9, pad=0.3, bgcolor="white", fontname="DejaVu Sans", labelloc="t", label="Hospital Management System — UML Class Diagram", fontsize=20];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#333333", penwidth=1.2, arrowsize=0.8];
+
+  Person [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><B>Person</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">- ID : int<BR ALIGN="LEFT"/>- name : String<BR ALIGN="LEFT"/>- age : int<BR ALIGN="LEFT"/>- IDgenerator : int {static}</FONT></TD></TR>
+      <TR><TD BORDER="1" SIDES="T" ALIGN="LEFT"><FONT POINT-SIZE="9">+ Person()<BR ALIGN="LEFT"/>+ Person(name : String, age : int)<BR ALIGN="LEFT"/>+ getAge() : int<BR ALIGN="LEFT"/>+ getName() : String<BR ALIGN="LEFT"/>+ getID() : int<BR ALIGN="LEFT"/>+ Setname(name : String) : void<BR ALIGN="LEFT"/>+ setAge(age : int) : void<BR ALIGN="LEFT"/>+ checkname(name : String) : boolean {static}<BR ALIGN="LEFT"/>+ checkage(age : int) : boolean {static}<BR ALIGN="LEFT"/>+ displayinfo() : void<BR ALIGN="LEFT"/>+ toString() : String</FONT></TD></TR>
+    </TABLE>>];
+
+  Patient [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><B>Patient</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">- diagnosis : String<BR ALIGN="LEFT"/>- outstandingBalance : double</FONT></TD></TR>
+      <TR><TD BORDER="1" SIDES="T" ALIGN="LEFT"><FONT POINT-SIZE="9">+ Patient()<BR ALIGN="LEFT"/>+ Patient(name : String, age : int, diagnosis : String, outstandingBalance : double)<BR ALIGN="LEFT"/>+ getDiagnosis() : String<BR ALIGN="LEFT"/>+ setDiagnosis(diagnosis : String) : void<BR ALIGN="LEFT"/>+ getOutstandingBalance() : double<BR ALIGN="LEFT"/>+ addCharge(amount : double) : boolean<BR ALIGN="LEFT"/>+ payBill(amount : double) : boolean<BR ALIGN="LEFT"/>+ displayinfo() : void<BR ALIGN="LEFT"/>+ toString() : String<BR ALIGN="LEFT"/>+ checkdiagnosis(diagnosis : String) : boolean<BR ALIGN="LEFT"/>+ checkoutstandintbalance(balance : double) : boolean<BR ALIGN="LEFT"/>+ ispositive(balance : double) : boolean</FONT></TD></TR>
+    </TABLE>>];
+
+  Doctor [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><B>Doctor</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">- specialization : String<BR ALIGN="LEFT"/>- salary : double</FONT></TD></TR>
+      <TR><TD BORDER="1" SIDES="T" ALIGN="LEFT"><FONT POINT-SIZE="9">+ Doctor()<BR ALIGN="LEFT"/>+ Doctor(name : String, age : int, specialization : String, salary : double)<BR ALIGN="LEFT"/>+ getSpecialization() : String<BR ALIGN="LEFT"/>+ setSpecialization(specialization : String) : void<BR ALIGN="LEFT"/>+ getSalary() : double<BR ALIGN="LEFT"/>+ setSalary(salary : int) : void<BR ALIGN="LEFT"/>+ displayinfo() : void<BR ALIGN="LEFT"/>+ toString() : String<BR ALIGN="LEFT"/>+ checkdctor(specialization : String) : boolean<BR ALIGN="LEFT"/>+ ckecksalary(salary : double) : boolean</FONT></TD></TR>
+    </TABLE>>];
+
+  Billable [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><I>&lt;&lt;interface&gt;&gt;</I><BR/><B>Billable</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">+ addCharge(amount : double) : boolean<BR ALIGN="LEFT"/>+ payBill(amount : double) : boolean</FONT></TD></TR>
+    </TABLE>>];
+
+  Department [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><B>Department</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">- name : String<BR ALIGN="LEFT"/>- doctors : Doctor[]</FONT></TD></TR>
+      <TR><TD BORDER="1" SIDES="T" ALIGN="LEFT"><FONT POINT-SIZE="9">+ Department(name : String, doctors : Doctor[])<BR ALIGN="LEFT"/>+ getName() : String<BR ALIGN="LEFT"/>+ getDoctors() : Doctor[]<BR ALIGN="LEFT"/>~ containtDoctorByID(doctorID : int) : boolean<BR ALIGN="LEFT"/>+ displayinfo() : void<BR ALIGN="LEFT"/>+ toString() : String</FONT></TD></TR>
+    </TABLE>>];
+
+  Appointment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><B>Appointment</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">- patient : Patient {final}<BR ALIGN="LEFT"/>- doctor : Doctor {final}<BR ALIGN="LEFT"/>- details : AppointmentDetails {final}</FONT></TD></TR>
+      <TR><TD BORDER="1" SIDES="T" ALIGN="LEFT"><FONT POINT-SIZE="9">+ Appointment(patient : Patient, doctor : Doctor, room : String, time : String, date : String)<BR ALIGN="LEFT"/>+ getPatient() : Patient<BR ALIGN="LEFT"/>+ getDoctor() : Doctor<BR ALIGN="LEFT"/>+ getDetails() : AppointmentDetails<BR ALIGN="LEFT"/>+ displayinfo() : void<BR ALIGN="LEFT"/>+ toString() : String</FONT></TD></TR>
+    </TABLE>>];
+
+  AppointmentDetails [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#222222">
+      <TR><TD BGCOLOR="#E8E8E8"><B>AppointmentDetails</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">- time : String {final}<BR ALIGN="LEFT"/>- date : String {final}<BR ALIGN="LEFT"/>- room : String {final}</FONT></TD></TR>
+      <TR><TD BORDER="1" SIDES="T" ALIGN="LEFT"><FONT POINT-SIZE="9">+ AppointmentDetails(date : String, time : String, room : String)<BR ALIGN="LEFT"/>+ getTime() : String<BR ALIGN="LEFT"/>+ getDate() : String<BR ALIGN="LEFT"/>+ getRoom() : String<BR ALIGN="LEFT"/>+ toString() : String<BR ALIGN="LEFT"/>+ idnonblank(value : String) : boolean</FONT></TD></TR>
+    </TABLE>>];
+
+  { rank=same; Patient; Person; Doctor; }
+  { rank=same; Billable; Department; Appointment; }
+  { rank=same; AppointmentDetails; }
+
+  Patient -> Person [arrowhead=empty, style=solid, label=" extends", minlen=1];
+  Doctor -> Person [arrowhead=empty, style=solid, label=" extends", minlen=1];
+  Patient -> Billable [arrowhead=empty, style=dashed, label=" implements", minlen=1];
+  Department -> Doctor [dir=both, arrowtail=odiamond, arrowhead=none, taillabel="1", headlabel="0..*", label=" doctors", labeldistance=1.8];
+  Appointment -> Patient [arrowhead=vee, taillabel="0..*", headlabel="1", label=" patient", labeldistance=1.8];
+  Appointment -> Doctor [arrowhead=vee, taillabel="0..*", headlabel="1", label=" doctor", labeldistance=1.8];
+  Appointment -> AppointmentDetails [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1", label=" details", labeldistance=1.8];
+}
