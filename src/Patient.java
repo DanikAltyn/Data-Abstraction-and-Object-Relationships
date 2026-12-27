@@ -1,4 +1,4 @@
-public class Patient extends Person {
+public class Patient extends Person implements Billable {
     private String diagnosis;
     private double outstandingBalance;
     public Patient(){
@@ -23,7 +23,8 @@ public class Patient extends Person {
     public double getOutstandingBalance() {
         return outstandingBalance;
     }
-    public boolean addChange(double amount){
+    @Override
+    public boolean addCharge(double amount){
         if (!ispositive(outstandingBalance)){
             return false;
         }
@@ -34,6 +35,7 @@ public class Patient extends Person {
         this.outstandingBalance=updated;
         return true;
     }
+    @Override
     public boolean payBill(double amount){
         if (!ispositive(outstandingBalance) || amount>this.outstandingBalance){
             return false;

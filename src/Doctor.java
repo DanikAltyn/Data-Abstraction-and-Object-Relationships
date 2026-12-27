@@ -8,7 +8,7 @@ public class Doctor extends Person{
         this.salary=0.0;
     }
 
-    public Doctor (String name, int age, String specialization, int salary){
+    public Doctor (String name, int age, String specialization, double salary){
         super(name,age);
 
         this.specialization=checkdctor(specialization) ? specialization.trim() : "Not assigned";
@@ -47,7 +47,7 @@ public class Doctor extends Person{
     public boolean checkdctor(String specialization){
         return specialization != null && !specialization.isBlank();
     }
-    public boolean ckecksalary(int salary){
+    public boolean ckecksalary(double salary){
         return Double.isFinite(salary) && salary>=0.0;
     }
 
