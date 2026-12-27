@@ -1,5 +1,5 @@
 public class Person {
-    private int ID;
+    protected int ID;
     private String name;
     private int age;
     private static int IDgenerator=1;
@@ -26,7 +26,7 @@ public class Person {
     }
     public void Setname(String name){
         if (checkname(name)){
-            this.name=name;
+            this.name=name.trim();
         }
     }
     public void setAge(int age){

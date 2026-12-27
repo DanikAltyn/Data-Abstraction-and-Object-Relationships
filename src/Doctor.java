@@ -28,7 +28,7 @@ public class Doctor extends Person{
         return salary;
     }
 
-    public void setSalary(int salary){
+    public void setSalary(double salary){
         if(ckecksalary(salary)){
             this.salary=salary;
         }

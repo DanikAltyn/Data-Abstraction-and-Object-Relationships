@@ -20,11 +20,11 @@ public class Main {
 
         Appointment a1= new Appointment(p1, d1, "room 303", "10-00","2026-01-23");
         Appointment a2= new Appointment(p2, d2,"room 304", "12-00", "2026-04-12");
-        Appointment a3 = new Appointment(p3,d2, "room305", "09-00", "2026-02-45");
+        Appointment a3 = new Appointment(p3,d3, "room305", "09-00", "2026-02-45");
         Appointment[] appointments={a1,a2,a3};
 
         System.out.println("before change of spec: "+a2);
-        d1.setSpecialization("Interval Medicine");
+        d2.setSpecialization("Interval Medicine");
         System.out.println("after the change: " +a2);
         System.out.println("test of helper (d1 in Cardiology)  "+ cardioDept.containtDoctorByID(d1.getID()));
         System.out.println();

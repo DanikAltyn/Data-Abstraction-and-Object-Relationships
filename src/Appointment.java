@@ -28,6 +28,6 @@ public class Appointment {
         String patientName= (patient!=null) ? patient.getName() : "None";
         String doctotName=(doctor!=null) ? doctor.getName() : "None";
         String doctorSpec=(doctor!=null) ? doctor.getSpecialization() : "None";
-        return "Appointment[ patient= " + patientName + ", doctor name= " + doctotName+ ", doctor specialization" + doctorSpec;
+        return "Appointment[ patient= " + patientName + ", doctor name= " + doctotName+ ", doctor specialization" + doctorSpec + ", details "+ details;
     }
 }

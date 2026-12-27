@@ -35,6 +35,9 @@ public class Patient extends Person implements Billable {
         if (!Double.isFinite(updated)){
             return false;
         }
+        if(!checkoutstandintbalance(updated)){
+            return false;
+        }
         this.outstandingBalance=updated;
         return true;
     }
