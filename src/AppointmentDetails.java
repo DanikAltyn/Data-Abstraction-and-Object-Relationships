@@ -25,7 +25,7 @@ public class AppointmentDetails {
         return "date= "+date+", time= "+time+", room= "+room;
     }
 
-    public boolean idnonblank(String value){
+    private boolean idnonblank(String value){
         return value !=null && !value.isBlank();
 
     }
