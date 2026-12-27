@@ -40,7 +40,7 @@ public class Patient extends Person implements Billable {
         if (!ispositive(outstandingBalance) || amount>this.outstandingBalance){
             return false;
         }
-        double updated =this.outstandingBalance+amount;
+        double updated =this.outstandingBalance-amount;
         if (!Double.isFinite(updated)){
             return false;
         }
