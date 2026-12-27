@@ -20,7 +20,7 @@ public class Doctor extends Person{
 
     public void setSpecialization(String specialization) {
         if(checkdctor(specialization)) {
-            this.specialization = specialization;
+            this.specialization = specialization.trim();
         }
     }
 

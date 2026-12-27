@@ -27,7 +27,7 @@ public class Appointment {
     public String toString(){
         String patientName= (patient!=null) ? patient.getName() : "None";
         String doctotName=(doctor!=null) ? doctor.getName() : "None";
-        String doctorSpec=(doctotName!=null) ? doctor.getSpecialization() : "None";
+        String doctorSpec=(doctor!=null) ? doctor.getSpecialization() : "None";
         return "Appointment[ patient= " + patientName + ", doctor name= " + doctotName+ ", doctor specialization" + doctorSpec;
     }
 }

@@ -40,7 +40,7 @@ public class Patient extends Person implements Billable {
     }
     @Override
     public boolean payBill(double amount){
-        if (Double.isFinite(amount) || amount<=0){
+        if (!Double.isFinite(amount) || amount<=0){
             return false;
         }
         if (!ispositive(outstandingBalance) || amount>this.outstandingBalance || outstandingBalance < 0){
