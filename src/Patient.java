@@ -25,7 +25,10 @@ public class Patient extends Person implements Billable {
     }
     @Override
     public boolean addCharge(double amount){
-        if (!ispositive(outstandingBalance)){
+        if (!Double.isFinite(amount) || amount<=0){
+            return false;
+        }
+        if (!ispositive(outstandingBalance) || outstandingBalance<0){
             return false;
         }
         double updated = this.outstandingBalance+amount;
@@ -37,7 +40,10 @@ public class Patient extends Person implements Billable {
     }
     @Override
     public boolean payBill(double amount){
-        if (!ispositive(outstandingBalance) || amount>this.outstandingBalance){
+        if (Double.isFinite(amount) || amount<=0){
+            return false;
+        }
+        if (!ispositive(outstandingBalance) || amount>this.outstandingBalance || outstandingBalance < 0){
             return false;
         }
         double updated =this.outstandingBalance-amount;
