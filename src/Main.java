@@ -1,7 +1,3 @@
-import com.sun.source.doctree.DocRootTree;
-
-import javax.crypto.spec.DESedeKeySpec;
-import javax.print.Doc;
 import java.util.Scanner;
 
 public class Main {
